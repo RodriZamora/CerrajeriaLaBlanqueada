@@ -1,50 +1,45 @@
-import React, { forwardRef, useState } from 'react'
-import { Button } from 'react-bootstrap';
-import FotosTrabajos from './FotosTrabajos';
+import { FaCheck, FaArrowRight } from 'react-icons/fa';
+import { SERVICIOS, ESPECIALIDADES, whatsappLink } from '../data';
 
-const Servicios = forwardRef((props, ref) => {
-    const [showModal, setShowModal] = useState(false);
-
-    return (
-        <div ref={ref} className='container-fluid services-container'>
-            {/*  <div className="video-background">
-                <video autoPlay loop muted playsInline>
-                    <source src="/video-cropper.mp4" type="video/mp4" />
-                    Tu navegador no soporta videos.
-                </video>
-            </div> */}
-
-            {/* Contenido */}
-            <div className="services-content">
-                <h2 className='h2-services'>SERVICIOS</h2>
-                <div className='row justify-content-evenly'>
-                    <article className='col-12 col-md-4'>
-                        <img src="/cerrajeria3Ok.webp" alt="imagen cerrajeria residencial" className='img-fluid' />
-                        <h4>Cerrajería Residencial</h4>
-                        <p>Para casas y apartamentos</p>
-                    </article>
-
-                    <article className='col-12 col-md-4'>
-                        <img src="/cerrajeria1Ok.webp" alt="imagen cerrajeria empresas" className='img-fluid' />
-                        <h4>Cerrajería Empresas</h4>
-                        <p>Para empresas y comercios</p>
-                    </article>
-
-                    <article className='col-12 col-md-4'>
-                        <img src="/cerrajeriaAutomotrizOk.webp" alt="imagen cerrajeria automotriz" className='img-fluid' />
-                        <h4>Cerrajería Automotriz</h4>
-                        <p>Para vehículos</p>
-                    </article>
-                </div>
-
-                <Button className='boton-Services' onClick={() => setShowModal(true)}>
-                    Ver algunos trabajos..
-                </Button>
-
-                <FotosTrabajos show={showModal} handleClose={() => setShowModal(false)} />
-            </div>
+export default function Services() {
+  return (
+    <section id="servicios" className="section section--light">
+      <div className="wrap">
+        <div className="section__head reveal">
+          <span className="eyebrow">Servicios</span>
+          <h2>Soluciones para cada puerta</h2>
+          <p>Trabajamos con las mejores herramientas y técnicas disponibles, con un equipo en formación constante.</p>
         </div>
-    );
-});
 
-export default Servicios
+        <div className="services">
+          {SERVICIOS.map((s, i) => (
+            <article className="service reveal" style={{ '--d': `${i * 90}ms` }} key={s.titulo}>
+              <div className="service__img">
+                <img src={s.img} alt={s.titulo} loading="lazy" width="736" height="736" />
+              </div>
+              <div className="service__body">
+                <span className="service__num">0{i + 1}</span>
+                <h3>{s.titulo}</h3>
+                <p>{s.bajada}</p>
+                <a
+                  className="service__link"
+                  href={whatsappLink(`Hola, quisiera consultar por ${s.titulo.toLowerCase()}.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Consultar <FaArrowRight />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <ul className="specialties reveal">
+          {ESPECIALIDADES.map((e) => (
+            <li key={e}><FaCheck /> {e}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

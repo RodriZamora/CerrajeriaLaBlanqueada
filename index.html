@@ -1,49 +1,61 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="google-site-verification" content="googleaa5328096cce56d8.html"/>
-    <link rel="preload" as="style" href="styles.css" onload="this.onload=null;this.rel='stylesheet'"/>
-    <meta name="description" content="Cerrajería La Blanqueada - Servicios de cerrajería en Montevideo.
-     Apertura de puertas, cambios de cerraduras y más..."/>
-    <noscript><link rel="stylesheet" href="styles.css" /></noscript>
-    <link rel="preload" as="image" href="/fondo.webp" />
+    <title>Cerrajería La Blanqueada | Cerrajeros en Montevideo</title>
+    <meta
+      name="description"
+      content="Cerrajería La Blanqueada: más de 40 años en Montevideo. Apertura de puertas, cambio y reparación de cerraduras, sistemas de seguridad. Residencial, empresas y automotriz."
+    />
+    <meta name="theme-color" content="#00173a" />
+    <link rel="canonical" href="https://cerrajerialablanqueada.uy/" />
+    <link rel="icon" type="image/webp" href="/favicon.webp" />
 
-    <title>Cerrajeria La Blanqueada</title>
+    <!-- Open Graph (vista previa al compartir en WhatsApp / redes) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_UY" />
+    <meta property="og:title" content="Cerrajería La Blanqueada" />
+    <meta property="og:description" content="Tu seguridad, nuestra prioridad. Más de 40 años brindando confianza en Montevideo." />
+    <meta property="og:url" content="https://cerrajerialablanqueada.uy/" />
+    <meta property="og:image" content="https://cerrajerialablanqueada.uy/hero.webp" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preload" as="image" href="/hero.webp" />
+
+    <!-- Datos estructurados para Google -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Locksmith",
+        "name": "Cerrajería La Blanqueada",
+        "url": "https://cerrajerialablanqueada.uy/",
+        "image": "https://cerrajerialablanqueada.uy/cartelLogoOk.webp",
+        "telephone": ["+59898346119", "+59824878973"],
+        "address": { "@type": "PostalAddress", "addressLocality": "Montevideo", "addressCountry": "UY" },
+        "openingHoursSpecification": [
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "18:00" },
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "13:00" }
+        ]
+      }
+    </script>
+
     <!-- Google tag (gtag.js) -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-HVE50578WT"
-    ></script>
-
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HVE50578WT"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-
-      gtag("config", "G-HVE50578WT");
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-HVE50578WT');
     </script>
   </head>
-
-  <!-- <script>
-    const img = new Image();
-    img.src = "/fondo.webp";
-    img.onload = function () {
-      document.body.style.backgroundImage = `url('${img.src}')`;
-    };
-  </script> -->
-
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
-    <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        document.body.style.backgroundImage = "url('/fondoOk.webp')";
-      });
-    </script>
   </body>
 </html>
