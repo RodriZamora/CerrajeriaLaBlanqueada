@@ -1,0 +1,4 @@
+# Solo lo usa Cloudflare Pages (entorno de testing). El hosting cPanel ignora este archivo.
+# Evita que Google indexe la copia de pruebas.
+/*
+  X-Robots-Tag: noindex, nofollow

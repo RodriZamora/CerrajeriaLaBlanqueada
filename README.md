@@ -24,13 +24,15 @@ public/
   robots.txt, sitemap.xml, google*.html
 ```
 
-## Ramas y deploy (Cloudflare Pages)
+## Ramas y deploy
 
-| Rama      | Entorno     | URL                                         |
-|-----------|-------------|---------------------------------------------|
-| `main`    | Producción  | https://cerrajerialablanqueada.uy           |
-| `testing` | Pruebas     | https://testing.<proyecto>.pages.dev  |
+| Rama      | Entorno     | Dónde                                      | Cómo se publica                         |
+|-----------|-------------|--------------------------------------------|-----------------------------------------|
+| `main`    | Producción  | https://cerrajerialablanqueada.uy (cPanel) | GitHub Actions → FTP a `public_html`    |
+| `testing` | Pruebas     | https://<proyecto>.pages.dev (Cloudflare)  | Cloudflare Pages, automático en cada push |
 
-Flujo: trabajar en `testing` → revisar la URL de pruebas → merge (Pull Request) a `main` → se publica en producción.
+Flujo: trabajar en `testing` → revisar en la URL de Cloudflare → Pull Request `testing` → `main` → se publica solo en cPanel.
 
-Configuración en Cloudflare Pages: framework **Vite**, build command `npm run build`, output `dist`.
+- Workflow de producción: `.github/workflows/deploy-produccion.yml` (requiere los secrets `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`).
+- Cloudflare Pages: production branch `testing`, framework Vite, build `npm run build`, output `dist`.
+- `public/_headers` marca el sitio de testing como `noindex` (cPanel lo ignora).
