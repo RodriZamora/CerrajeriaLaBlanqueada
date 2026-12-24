@@ -39,5 +39,6 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./dist/
-          server-dir: ./public_html/
+          # La cuenta FTP tiene como carpeta raíz public_html, por eso se sube a la raíz.
+          server-dir: ./
           # Solo borra/actualiza archivos que esta acción subió antes; no toca .htaccess ni otros archivos del hosting.
